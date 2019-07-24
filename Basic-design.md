@@ -27,8 +27,8 @@ audit/			# log of actions in the server, would also be posted to hidden channels
 	
 mod/			# log of actions taken manually by mods. search features for this are important
 	member
-		log		# full list of actions taken on a user
-	ban			# also make sure people cant ban above their paygrade
+		log	# full list of actions taken on a user
+	ban		# also make sure people cant ban above their paygrade
 		apply
 		remove
 	infract		# basically a behavior based 3 strikes your out system, also sets roles on the user to show everyone they are naughty
@@ -46,7 +46,7 @@ mod/			# log of actions taken manually by mods. search features for this are imp
 		add
 		remove
 	warn		# automatic points given to people based on filters. too many and ur gone
-		add		# might send user a message and gives them 'points'. points are bad
+		add	# might send user a message and gives them 'points'. points are bad
 		remove	# removes points
 		
 		
@@ -54,21 +54,21 @@ options/		# lets the web interface be used to control the settings
 	filter/		# update filters and how many points you get from violating each set. regex mostly but maybe also spam settings
 	channels	# map the bots need for named channels->actual channels
 	roles		# map the bots use of roles to actual roles on the server, possibly determine who controls who
-				# also prob mark roles as 'get back when they rejoin' unhelpful and mute should for example always return
+			# also prob mark roles as 'get back when they rejoin' unhelpful and mute should for example always return
 	warnings	# options for warning, eg kick at 100, ban at 200.
 
 	commands	# custom info commands like !leagues, dont need to log their usage for the most part
 	
-	pob			# settings for the pob stuff, like which channels it should be in +which mode?
+	pob		# settings for the pob stuff, like which channels it should be in +which mode?
 ```
 
 ## bot side api
 ```
 member/
 	dm
-	ban			# add/remove
-	mute		# add/remove might end up just being role but there is also a 'server mute' that we might have to toggle for voice
-	role		# add/remove
+	ban		# add/remove/status
+	mute		# add/remove/status might end up just being role but there is also a 'server mute' that we might have to toggle for voice
+	role		# add/remove/list
 	
 message/
 	send
