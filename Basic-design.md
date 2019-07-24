@@ -96,21 +96,22 @@ i am also thinking that by default stuff like note should default to add but we 
 	same as ban, if they get muted again update the duration
 !unmute
 
-!infract	[low priority]
-	right now we have a 3 strikes your out system, so this should increment their counter and apply infraction roles to the user.
-	also an infraction removes exile so maybe we integrate that
+!infract	
+* [low priority]
+* right now we have a 3 strikes your out system, so this should increment their counter and apply infraction roles to the user.
+* also an infraction removes exile so maybe we integrate that
 
 !note [update noteid] [remove noteid]
-	update, remove
+* update, remove
 
 !role [remove] user role
 
 !warn user points reason
-	let us give negative points to clear warnings? 
-	or maybe let them pardon specific warnings and thus points for them idk sounds tedius
+* let us give negative points to clear warnings? 
+* or maybe let them pardon specific warnings and thus points for them idk sounds tedius
 	
 !log userid
-	prob steal the cool pagination code from pydiscord to let you browse a users rapsheet, otherwise just stats in discord and the full details on the site.
+* prob steal the cool pagination code from pydiscord to let you browse a users rapsheet, otherwise just stats in discord and the full details on the site.
 	
 ## warnings
 
