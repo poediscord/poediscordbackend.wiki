@@ -90,10 +90,13 @@ duration should be something like `7d` `1y3m` `6h` etc
 i am also thinking that by default stuff like note should default to add but we might have to be careful with parsing to avoid little jonny tables with a cute name messing it up
 
 !ban  
-* if the user is already banned, ideally update their duration [and add another log entry for historical reasons]
-!unban  
+* if the user is already banned, ideally update their duration [and add another log entry for historical reasons]  
+
+!unban
+
 !mute
 * same as ban, if they get muted again update the duration
+
 !unmute  
 
 !infract  
