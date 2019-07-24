@@ -122,7 +122,7 @@ warnings are a point system we use right now. when you do bad stuff and the bot 
 right now 100 points = kick, 200 = ban.
 dropping the n word is 101 points. that means twice is auto ban if you came back.
 other things are fewer points. like twitch emotes used to be 1 point.
-cunt and other rude phrases of that level like `fuck you` and `kys` i think are 10.
+`c***` and other rude phrases of that level like `f*** you` and `kys` i think are 10.
 
 ## filters
 
