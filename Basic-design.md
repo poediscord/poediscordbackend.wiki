@@ -60,7 +60,7 @@ options/		# lets the web interface be used to control the settings
 	commands	# custom info commands like !leagues, dont need to log their usage for the most part
 	
 	pob			# settings for the pob stuff, like which channels it should be in +which mode?
-``
+```
 
 ## bot side api
 ```
