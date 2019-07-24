@@ -89,14 +89,14 @@ duration should be something like `7d` `1y3m` `6h` etc
 
 i am also thinking that by default stuff like note should default to add but we might have to be careful with parsing to avoid little jonny tables with a cute name messing it up
 
-!ban
-	if the user is already banned, ideally update their duration [and add another log entry for historical reasons]
-!unban
+!ban  
+* if the user is already banned, ideally update their duration [and add another log entry for historical reasons]
+!unban  
 !mute
-	same as ban, if they get muted again update the duration
-!unmute
+* same as ban, if they get muted again update the duration
+!unmute  
 
-!infract	
+!infract  
 * [low priority]
 * right now we have a 3 strikes your out system, so this should increment their counter and apply infraction roles to the user.
 * also an infraction removes exile so maybe we integrate that
