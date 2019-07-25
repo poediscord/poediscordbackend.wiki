@@ -174,7 +174,7 @@ class Unban(Task):
 		
 	async def events(self):
 		# presumably some sort of timeout on this / how far back in time to look at past events
-		# for example if this event restarts after a crash it might miss the event and need to get the info
+		# for example if this task restarts after a crash it might miss the event and need to get the info
 		# from the audit log/refreshing the ban list. We likely will have a db table with unclaimed events
 		# that removes them after some period of time.
 		# this particular event will be some combination of the normal MEMBER_BANNED event and scanning the 
