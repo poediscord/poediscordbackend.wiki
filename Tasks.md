@@ -29,35 +29,32 @@ From🠶To
 🄣 Task
 ```
 
+
 * 🄓🠶🄑🠶🄒 mod does !ban
-	* 🄒🠶🄣? Create Activity Log Task: Ban with params (initiator, target, duration, reason, msgid)
-		1. 🄣 Initialize Task
-			1. 🄒 Make sure initiator is allowed to use command
-			1. 🄒 Make sure initiator is allowed to ban the target
-				* if not we cancel this and fill out a reply that says we refuse.
-			1. 🄒 Create an event in the activity log, status = started
-			1. 🄑🠶🄓 Create reply to store status, "Banning x until y", save in msgid
-		1. 🄣 Send Ban DM
-			1. 🄑🠶🄓 Bot attempts to DM the user its ban message
-				* if this fails, move on with our lives and maybe log that we couldnt send the dm
-			1. 🄑🠶🄓 Update reply to indicate that user was dmd
-			1. 🄒 Update Activity Log entry status to sent_dm
-		1. 🄣 Ban User
-			1. 🄑🠶🄓 Bot attempts to ban user
-				* if it fails because user already banned, mark reply as already complete and go to finalize task
-				* if it fails because the user left, switch to scheduling a hackban [how to do that TBD]
-			1. 🄑🠶🄓 Update reply to indicate that ban has been submitted
-			1. 🄒 Update Activity Log entry status to sent_ban
-		1. 🄣 Associate Events
-			1. 🄓🠶🄑🠶🄒 Bot receives Ban Event naturally and sends them to backend
-			1. 🄒 Associate those events with our activity log entry as we notice them, finished when banned event
-				* its possible that these events come in before we get here, need to be able to look back at events that were incidental.
-			1. 🄒 Update Activity Log entry status to was_banned
-		1. 🄣 Finalize Task
-			1. 🄒 Schedule unban as a future task associated with this Activity Log entry if needed
-				* update an existing scheduled task if one exists based on the new duration
-			1. 🄒 Update Activity Log entry status to complete
-			1. 🄑🠶🄓 Update reply to indicate that the task is complete.
+  * 🄒🠶🄣? Create Task: Ban with params (initiator, target, duration, reason, [msgid])
+    1. 🄣 Initialize Task
+      1. 🄒 Make sure initiator is allowed to use command
+      1. 🄒 Make sure initiator is allowed to ban the target
+        * if not we cancel this and fill out a reply that says we refuse.
+      1. 🄑🠶🄓 Create reply to store status, "Banning x until y", save in msgid
+    1. 🄣 Send Ban DM
+      1. 🄑🠶🄓 Bot attempts to DM the user its ban message
+        * if this fails, move on with our lives and maybe log that we couldnt send the dm
+      1. 🄑🠶🄓 Update reply to indicate that user was dmd or not
+    1. 🄣 Ban User
+      1. 🄑🠶🄓 Bot attempts to ban user
+        * if it fails because user already banned, mark reply as already complete and go to finalize task
+        * if it fails because the user left, switch to scheduling a hackban [how to do that TBD]
+      1. 🄑🠶🄓 Update reply to indicate that ban has been submitted
+    1. 🄣 Associate Events
+      1. 🄓🠶🄑🠶🄒 Bot receives Ban Event naturally and sends them to backend
+      1. 🄒 Associate those events with our activity log entry as we notice them, finished when banned event
+        * its possible that these events come in before we get here, need to be able to look back at events that were incidental.
+    1. 🄣 Finalize Task
+      1. 🄒 Schedule unban as a future task associated with this Activity Log entry if needed
+        * update an existing scheduled task if one exists based on the new duration
+      1. 🄒 Create entry in Rapsheet log if this task banned the user or updated their duration
+      1. 🄑🠶🄓 Update reply to indicate that the ban is complete.
 
 If the unban task fails, we need to log that and reschedule it for later.
 
