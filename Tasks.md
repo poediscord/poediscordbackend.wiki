@@ -129,90 +129,90 @@ A potential task example. That tasks can be continued later does complicate how 
 @api.register_command("member", "{target}", "unban")
 class Unban(Task):
 
-	# list of params in the __init__ call and which ones persist between stages
-	# can also act as the list of parameters for the api
-	
-	#initiator: TaskInitiator this one is prob part of the base Task class, 
-		# and needed for permissions
-	target: User
-	reason: Optional[string]
-	pardons: Optional[RapsheetEntry]
-		
-	async def begin(self):
-		if isinstance(self.initiator, InitiatingUser) or 
-			isinstance(self.initiator, ScheduledTask):
-			if not self.message:
-				self.message = await self.manager.bot.channel_reply(
-					self.initiator, 
-					f"Unbanning user {self.target.mention}")
-			return self.unban_user
-			
-		elif isinstance(self.initiator, UnclaimedDiscordEvent):
-			# eg a mod right-clicked someone and we noticed it go unclaimed in 
-			# the audit log since that means they are already unbanned we can
-			# skip making the bot do that
-			return self.events
-		elif isinstance(self.initiator, Resync):
-			# if we requested the list of banned users and it didn't match our
-			# stored state.
-			# eg while we were down mods right clicked some peeps. 
-			# These wont have an event
-			return self.finalize
+    # list of params in the __init__ call and which ones persist between stages
+    # can also act as the list of parameters for the api
+    
+    #initiator: TaskInitiator this one is prob part of the base Task class, 
+        # and needed for permissions
+    target: User
+    reason: Optional[string]
+    pardons: Optional[RapsheetEntry]
+        
+    async def begin(self):
+        if isinstance(self.initiator, InitiatingUser) or 
+            isinstance(self.initiator, ScheduledTask):
+            if not self.message:
+                self.message = await self.manager.bot.channel_reply(
+                    self.initiator, 
+                    f"Unbanning user {self.target.mention}")
+            return self.unban_user
+            
+        elif isinstance(self.initiator, UnclaimedDiscordEvent):
+            # eg a mod right-clicked someone and we noticed it go unclaimed in 
+            # the audit log since that means they are already unbanned we can
+            # skip making the bot do that
+            return self.events
+        elif isinstance(self.initiator, Resync):
+            # if we requested the list of banned users and it didn't match our
+            # stored state.
+            # eg while we were down mods right clicked some peeps. 
+            # These wont have an event
+            return self.finalize
 
-		else:
-			raise RuntimeError("Invalid initiator")
-			
-	async def unban_user(self):
-		try:
-			await self.manager.bot.unban(target)
-			
-		except BotApi.UserNotBanned e:
-			if self.message:
-				await self.manager.bot.update_message(self.message, 
-					f"Can't unban {self.target.mention} because they were not banned!")
-			raise Task.TaskFailed(e)
-			
-		except BotApi.Exception e:
-			if self.message:
-				await self.manager.bot.update_message(self.message, 
-					f"Can't unban {self.target.mention} because of error: {e}")
-			raise Task.TaskFailed(e)
-			
-		return self.events
-		
-	async def events(self):
-		# presumably some sort of timeout on this / how far back in time to look
-		# at past events
-		# for example if this task restarts after a crash it might miss the
-		# event and need to get the info from the audit log/refreshing the ban
-		# list. We likely will have a db table with unclaimed events that
-		# removes them after some period of time.
-		# this particular event will be some combination of the normal
-		# MEMBER_BANNED event and scanning the audit log
-		try:
-			await self.manager.bot.claim_event(BotApi.MEMBER_BANNED, self.target)
-			
-		except BotApi.EventNotFound e:
-			if self.message:
-				await self.manager.bot.update_message(self.message, 
-					f"Did not see {self.target.mention}'s ban event.")
-			raise Task.TaskFailed(e)
-		
-		return self.finalize
-		
-	async def finalize(self):
-		# assume we have a fancy pythonic api for the db
-		user = self.manager.users[self.target]
-		
-		# taskid so that we dont accidentally add the same entry multiple times
-		user.rapsheet.append( 
-			self.taskid, "Unbanned", self.reason, self.initiator )
-		
-		if self.pardons:
-			user.rapsheet[ self.pardons ].status = Rapsheet.Pardoned
-		# do we set a status flag, or do user.status reads query the rapsheet
-		# and get the last 'banned' or 'muted' entry?
-		#user.status = User.Status.Normal
-		
-		return Task.TaskComplete
+        else:
+            raise RuntimeError("Invalid initiator")
+            
+    async def unban_user(self):
+        try:
+            await self.manager.bot.unban(target)
+            
+        except BotApi.UserNotBanned e:
+            if self.message:
+                await self.manager.bot.update_message(self.message, 
+                    f"Can't unban {self.target.mention} because they were not banned!")
+            raise Task.TaskFailed(e)
+            
+        except BotApi.Exception e:
+            if self.message:
+                await self.manager.bot.update_message(self.message, 
+                    f"Can't unban {self.target.mention} because of error: {e}")
+            raise Task.TaskFailed(e)
+            
+        return self.events
+        
+    async def events(self):
+        # presumably some sort of timeout on this / how far back in time to look
+        # at past events
+        # for example if this task restarts after a crash it might miss the
+        # event and need to get the info from the audit log/refreshing the ban
+        # list. We likely will have a db table with unclaimed events that
+        # removes them after some period of time.
+        # this particular event will be some combination of the normal
+        # MEMBER_BANNED event and scanning the audit log
+        try:
+            await self.manager.bot.claim_event(BotApi.MEMBER_BANNED, self.target)
+            
+        except BotApi.EventNotFound e:
+            if self.message:
+                await self.manager.bot.update_message(self.message, 
+                    f"Did not see {self.target.mention}'s ban event.")
+            raise Task.TaskFailed(e)
+        
+        return self.finalize
+        
+    async def finalize(self):
+        # assume we have a fancy pythonic api for the db
+        user = self.manager.users[self.target]
+        
+        # taskid so that we dont accidentally add the same entry multiple times
+        user.rapsheet.append( 
+            self.taskid, "Unbanned", self.reason, self.initiator )
+        
+        if self.pardons:
+            user.rapsheet[ self.pardons ].status = Rapsheet.Pardoned
+        # do we set a status flag, or do user.status reads query the rapsheet
+        # and get the last 'banned' or 'muted' entry?
+        #user.status = User.Status.Normal
+        
+        return Task.TaskComplete
 ```
