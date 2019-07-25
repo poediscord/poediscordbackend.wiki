@@ -93,10 +93,10 @@ Backend system commands:
 
 Backend Events, submitted by the bot generally
 * guild/id/
- * member_joined
- * member_left
- * member_banned
- * member_unbanned
+  * member_joined
+  * member_left
+  * member_banned
+  * member_unbanned
 
 Backend models:
 * activity_logs/ [create, update, delete, query]
@@ -111,10 +111,10 @@ Bot commands:
   * unban
   * dm
   * role [add/remove]
-* messages/ [create, update, delete]
+* messages/id/ [create, update, delete]
 
 Bot models:
-* channels/ [query]
-* guilds/ [query]
-* members/ [query: roles, name, etc?]
-* roles/ [query]
+* channels/id/ [query]
+* guilds/id/ [query]
+* members/id/ [query: roles, name, etc?]
+* roles/id/ [query]
