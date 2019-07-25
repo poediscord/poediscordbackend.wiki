@@ -54,25 +54,25 @@ From🠶To
 			1. 🄒 Schedule unban as a future task associated with this Activity Log entry if needed
 				* update an existing scheduled task if one exists based on the new duration
 			1. 🄒 Create entry in Rapsheet log if this task banned the user or updated their duration
+			1. 🄒 Mark user as banned
 			1. 🄑🠶🄓 Update reply to indicate that the ban is complete.
 
 If the unban task fails, we need to log that and reschedule it for later.
 
 * 🄒 Backend notices a users ban expired.
-	* 🄒🠶🄣 Create Activity Log unban Task with params (target, undoes=ban_activitylogid)
+	* 🄒🠶🄣 Create Task: unban with params (target, undoes=ban_activitylogid)
 		1. 🄣 Initialize Task
-			1. 🄒 Create an event in the activity log, status = started
+			1. ?
 		1. 🄣 Unban user
 			1. 🄑🠶🄓 Bot attempts to unban user
 				* if it fails because user is unbanned, guess we are done here.
 				* if it fails for other reasons notify someone i guess and reschedule, marking entry in Activity Log as failed
-			1. 🄒 Update Activity Log entry status to sent_unban
 		1. 🄣 Associate Events
 			1. 🄓🠶🄑🠶🄒 Bot receives Unban events naturally and sends them to backend
 			1. 🄒 Associate this event with our activity log entry as we notice them, finished when we see it
-			1. 🄒 Update Activity Log entry status to unbanned
 		1. 🄣 Finalize Task
-			1. 🄒 Update Activity Log entry status to complete
+			1. 🄒 Create entry in Rapsheet log if this task unbanned the user
+			1. 🄒 Mark user as banned in db
 			1. 🄒 Update the initating ban's Activity Log entry status to pardoned i guess
 			1. 🄒 Mark the scheduling thing as done so it doesnt try again
 			
