@@ -24,7 +24,7 @@ Key:
 ```
 From🠶To  
 🄑 Bot  
-🄒 Backend/db
+🄒 Backend/db controller
 🄓 Discord  
 🄣 Task
 ```
