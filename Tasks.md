@@ -124,7 +124,7 @@ A potential task example. That tasks can be continued later does complicate how 
 # for now i have self.manager as our link to the right internal api set, but there are other ways to do that.
 
 @permissions.required_tag("ban_users")
-@api.register_command("member", "{target}" "unban")
+@api.register_command("member", "{target}", "unban")
 class Unban(Task):
 
 	# list of params in the __init__ call and which ones persist between stages
