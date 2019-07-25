@@ -87,29 +87,28 @@ Also we will want to try to notice if a mod bans/unbans someone. Periodically ch
 ### API's needed for Ban workflow
 Backend system commands:
 * members/id/
-** ban
-** unban
-*** can be scheduled for later.
-
+* * ban
+* * unban
+* * * can be scheduled for later.
 Backend Events, submitted by the bot generally
 * guild/id/
-** member_joined
-** member_left
-** member_banned
-** member_unbanned
+* * member_joined
+* * member_left
+* * member_banned
+* * member_unbanned
 
 Backend models:
 * activity_logs/ [create, update, delete, query]
 * roles/id/
-** discordid
-** permissions
-** rank - some sort of indicator who can ban who
+* * discordid
+* * permissions
+* * rank - some sort of indicator who can ban who
 
 Bot commands:
 * members/id/
-** ban
-** unban
-** dm
+* * ban
+* * unban
+* * dm
 ** role [add/remove]
 * messages/ [create, update, delete]
 
