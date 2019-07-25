@@ -26,8 +26,6 @@ From🠶To
 🄑 Bot  
 🄒 Backend/db
 🄓 Discord  
-🄡 Redis
-🄢 Site 
 🄣 Task
 ```
 
