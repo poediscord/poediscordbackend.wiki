@@ -29,8 +29,8 @@ From🠶To
 🄣 Task
 ```
 
-1. 🄓🠶🄑🠶🄒 mod does !ban
-	1. 🄒🠶🄣? Create Activity Log Task: Ban with params (initiator, target, duration, reason, msgid)
+* 🄓🠶🄑🠶🄒 mod does !ban
+	* 🄒🠶🄣? Create Activity Log Task: Ban with params (initiator, target, duration, reason, msgid)
 		1. 🄣 Initialize Task
 			1. 🄒 Make sure initiator is allowed to use command
 			1. 🄒 Make sure initiator is allowed to ban the target
@@ -61,8 +61,8 @@ From🠶To
 
 If the unban task fails, we need to log that and reschedule it for later.
 
-1. 🄒 Backend notices a users ban expired.
-	1. 🄒🠶🄣 Create Activity Log unban Task with params (target, undoes=ban_activitylogid)
+* 🄒 Backend notices a users ban expired.
+	* 🄒🠶🄣 Create Activity Log unban Task with params (target, undoes=ban_activitylogid)
 		1. 🄣 Initialize Task
 			1. 🄒 Create an event in the activity log, status = started
 		1. 🄣 Unban user
