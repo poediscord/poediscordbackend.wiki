@@ -64,7 +64,6 @@ If the unban task fails, we need to log that and reschedule it for later.
 1. 🄒 Backend notices a users ban expired.
 	1. 🄒🠶🄣 Create Activity Log unban Task with params (target, undoes=ban_activitylogid)
 		1. 🄣 Initialize Task
-			1. 🄒 Make sure initiator is allowed to use command
 			1. 🄒 Create an event in the activity log, status = started
 		1. 🄣 Unban user
 			1. 🄑🠶🄓 Bot attempts to unban user
